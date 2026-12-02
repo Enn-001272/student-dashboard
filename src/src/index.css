@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f3f5f4;
+  --surf: #ffffff;
+  --ink: #17262b;
+  --mut: #62737a;
+  --line: #dde4e3;
+  --pri: #0e6b66;
+  --pri-soft: #d9eeec;
+  --on-pri: #ffffff;
+  --bad: #c2452d;
+  --ok: #2e8b57;
+  --wrn: #b7791f;
+}
+
+:root.dark {
+  --bg: #0f1a1d;
+  --surf: #16262a;
+  --ink: #e7f0ee;
+  --mut: #8fa3a8;
+  --line: #26393e;
+  --pri: #4fc1b8;
+  --pri-soft: #173b3b;
+  --on-pri: #0f1a1d;
+}
+
+/* Lets us write bg-surf, text-mut, border-line... in Tailwind classes */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surf: var(--surf);
+  --color-ink: var(--ink);
+  --color-mut: var(--mut);
+  --color-line: var(--line);
+  --color-pri: var(--pri);
+  --color-pri-soft: var(--pri-soft);
+  --color-on-pri: var(--on-pri);
+  --color-bad: var(--bad);
+  --color-ok: var(--ok);
+  --color-wrn: var(--wrn);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
