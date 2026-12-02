@@ -1,8 +1,9 @@
-import { createContext, useContext, useEffect } from "react";
+import { useEffect } from "react";
 import { useLocalStorage } from "../hooks/useLocalStorage";
 import { COLORS } from "../utils";
 import { seedAssignments, seedCourses, seedHours, seedProfile, seedSlots } from "./seed";
-const AppContext = createContext(null);
+import { AppContext } from "./app-context";
+
 export function AppProvider({ children }) {
     const [courses, setCourses] = useLocalStorage("sr-courses", seedCourses);
     const [assignments, setAssignments] = useLocalStorage("sr-assignments", seedAssignments);
@@ -42,10 +43,4 @@ export function AppProvider({ children }) {
         },
     };
     return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
-}
-export function useApp() {
-    const ctx = useContext(AppContext);
-    if (!ctx)
-        throw new Error("useApp must be used inside <AppProvider>");
-    return ctx;
 }

@@ -1,4 +1,4 @@
-import { useApp } from "../context/AppContext";
+import { useApp } from "../hooks/useApp";
 import StatCard from "../components/StatCard";
 import BarChart from "../components/BarChart";
 import { cardCls } from "../styles";

@@ -1,4 +1,4 @@
-import { useApp } from "../context/AppContext";
+import { useApp } from "../hooks/useApp";
 import { cardCls } from "../styles";
 import { DAYS } from "../utils";
 export default function Timetable() {

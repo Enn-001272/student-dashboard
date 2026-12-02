@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useApp } from "../context/AppContext";
+import { useApp } from "../hooks/useApp";
 import { btnPrimary, cardCls, inputCls } from "../styles";
 const NOTIFS = [
     ["deadline", "Deadline reminders"],

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { NavLink, Outlet } from "react-router-dom";
-import { useApp } from "../context/AppContext";
+import { useApp } from "../hooks/useApp";
 const links = [
     { to: "/", label: "Dashboard" },
     { to: "/courses", label: "My Courses" },
