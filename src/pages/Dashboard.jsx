@@ -1,21 +1,23 @@
-import { useApp } from "../hooks/useApp";
+import { useApp } from "../context/AppContext";
+import { useAuth } from "../context/AuthContext";
 import StatCard from "../components/StatCard";
 import BarChart from "../components/BarChart";
 import StatusTag from "../components/StatusTag";
 import { cardCls } from "../styles";
 import { DAYS, WEEK, formatDate, statusOf, todayIndex } from "../utils";
 export default function Dashboard() {
-    const { courses, assignments, slots, hours, profile, courseName, courseColor } = useApp();
-    const pending = assignments.filter((a) => !a.done);
+    const { courses, assignments, slots, hours, profile, isDone, courseName, courseColor } = useApp();
+  const { user } = useAuth();
+    const pending = assignments.filter((a) => !isDone(a.id));
     const completed = assignments.length - pending.length;
-    const overdue = assignments.filter((a) => statusOf(a) === "overdue").length;
+    const overdue = assignments.filter((a) => statusOf(a, isDone(a.id)) === "overdue").length;
     const upcoming = [...pending].sort((a, b) => a.due.localeCompare(b.due)).slice(0, 4);
     // undefined on Saturday/Sunday, so no classes are shown
     const today = DAYS[todayIndex()];
     const todaysClasses = slots.filter((s) => s.day === today);
     return (<div className="space-y-4">
       <div>
-        <h1 className="text-2xl font-bold">Good day, {profile.name}</h1>
+        <h1 className="text-2xl font-semibold">Good day, {user.name}</h1>
         <p className="text-mut">
           {profile.program} · {profile.year}. You have {pending.length} assignment
           {pending.length === 1 ? "" : "s"} to finish.

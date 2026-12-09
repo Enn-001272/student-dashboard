@@ -1,29 +1,39 @@
 import { useEffect, useRef, useState } from "react";
-import { useApp } from "../hooks/useApp";
+import { useApp } from "../context/AppContext";
+import { useAuth } from "../context/AuthContext";
 import { btnPrimary, cardCls, inputCls } from "../styles";
+
 const NOTIFS = [
-    ["deadline", "Deadline reminders"],
-    ["class", "Class reminders"],
-    ["weekly", "Weekly summary"],
+  ["deadline", "Deadline reminders"],
+  ["class", "Class reminders"],
+  ["weekly", "Weekly summary"],
 ];
+
 export default function Settings() {
-    const { profile, setProfile } = useApp();
-    const [name, setName] = useState(profile.name);
-    const [program, setProgram] = useState(profile.program);
-    const [year, setYear] = useState(profile.year);
-    const [saved, setSaved] = useState(false);
-    const timer = useRef(undefined);
-    useEffect(() => () => window.clearTimeout(timer.current), []);
-    function handleSubmit(e) {
-        e.preventDefault();
-        setProfile({ ...profile, name: name.trim(), program, year });
-        setSaved(true);
-        window.clearTimeout(timer.current);
-        timer.current = window.setTimeout(() => setSaved(false), 2000);
-    }
-    return (<div className="space-y-4">
+  const { profile, setProfile } = useApp();
+  const { user, updateName } = useAuth();
+  const isTutor = user.role === "tutor";
+  const [name, setName] = useState(user.name);
+  const [program, setProgram] = useState(profile.program);
+  const [year, setYear] = useState(profile.year);
+  const [saved, setSaved] = useState(false);
+  const timer = useRef(undefined);
+
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    updateName(name);
+    setProfile({ ...profile, program, year });
+    setSaved(true);
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setSaved(false), 2000);
+  }
+
+  return (
+    <div className="space-y-4">
       <div>
-        <h1 className="text-2xl font-bold">Settings</h1>
+        <h1 className="text-2xl font-semibold">Settings</h1>
         <p className="text-mut">Profile and preferences.</p>
       </div>
 
@@ -32,16 +42,18 @@ export default function Settings() {
           <h3 className="font-semibold">Profile</h3>
           <label className="grid gap-1 text-sm font-medium">
             Display name
-            <input className={inputCls} value={name} onChange={(e) => setName(e.target.value)} required/>
+            <input className={inputCls} value={name} onChange={(e) => setName(e.target.value)} required />
           </label>
           <label className="grid gap-1 text-sm font-medium">
-            Program
-            <input className={inputCls} value={program} onChange={(e) => setProgram(e.target.value)}/>
+            {isTutor ? "Department" : "Program"}
+            <input className={inputCls} value={program} onChange={(e) => setProgram(e.target.value)} />
           </label>
-          <label className="grid gap-1 text-sm font-medium">
-            Year
-            <input className={inputCls} value={year} onChange={(e) => setYear(e.target.value)}/>
-          </label>
+          {!isTutor && (
+            <label className="grid gap-1 text-sm font-medium">
+              Year
+              <input className={inputCls} value={year} onChange={(e) => setYear(e.target.value)} />
+            </label>
+          )}
           <div className="flex items-center gap-3">
             <button className={btnPrimary}>Save changes</button>
             {saved && <span className="text-sm text-mut">Saved</span>}
@@ -58,11 +70,14 @@ export default function Settings() {
               <option value="dark">Dark</option>
             </select>
           </div>
-          {NOTIFS.map(([key, label]) => (<label key={key} className="flex cursor-pointer items-center justify-between border-b border-line py-3 last:border-0">
+          {NOTIFS.map(([key, label]) => (
+            <label key={key} className="flex cursor-pointer items-center justify-between border-b border-line py-3 last:border-0">
               <span>{label}</span>
-              <input type="checkbox" checked={profile.notif[key]} onChange={(e) => setProfile({ ...profile, notif: { ...profile.notif, [key]: e.target.checked } })}/>
-            </label>))}
+              <input type="checkbox" checked={profile.notif[key]} onChange={(e) => setProfile({ ...profile, notif: { ...profile.notif, [key]: e.target.checked } })} />
+            </label>
+          ))}
         </div>
       </div>
-    </div>);
+    </div>
+  );
 }

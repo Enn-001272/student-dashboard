@@ -13,7 +13,7 @@ export default function Modal({ title, onClose, children }) {
                 onClose();
         }}>
       <div role="dialog" aria-modal="true" aria-label={title} className="max-h-full w-full max-w-md overflow-y-auto rounded-2xl bg-surf p-5">
-        <h2 className="mb-3 text-xl font-bold">{title}</h2>
+        <h2 className="mb-3 text-xl font-semibold">{title}</h2>
         {children}
       </div>
     </div>);
